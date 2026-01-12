@@ -17,5 +17,4 @@ COPY . .
 # 7️⃣ Exposer le port Streamlit
 EXPOSE 8501
 
-# 8️⃣ Commande pour lancer Streamlit
 CMD ["streamlit", "run", "streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
