@@ -1,17 +1,10 @@
-# utils.py
 
 def clean_price(x):
     """Nettoie le prix pour le convertir en entier."""
     if not isinstance(x, str):
         return 'prixnonspec'
-    
-    # Note: La logique ici reprend celle de ton script original
     try:
-        # Simulation du nettoyage original
-        # Attention: x.replace() ne modifie pas x en place, il faut réassigner
         x = x.replace("\u202f", "") 
-        
-        # Logique d'extraction basée sur la position (à adapter si le format change)
         y = list(x)[:-7] + list(x)[-6:-3]
         s = ''.join(map(str, y))
         n = len(y)
@@ -19,7 +12,7 @@ def clean_price(x):
         if n < 5 or n > 6:
             return 'prixnonspec'
         else:
-            return int(str(s).replace(' ', '')) # Sécurité supplémentaire pour les espaces
+            return int(str(s).replace(' ', '')) 
     except (ValueError, IndexError):
         return 'prixnonspec'
 
@@ -62,13 +55,9 @@ def prepare_input_vector(chev, annee, carb, boite, model, kilom):
     ls3 = get_feature_columns()
     ls = [0] * len(ls3)
     
-    age = 2023 - int(annee) # Note: Garder 2023 pour la cohérence avec ton modèle entraîné
-    
+    age = 2023 - int(annee)
     ls[0] = int(chev)
     ls[1] = age
-    
-    # One-hot encoding manuel
-    # On utilise try/except ou on vérifie si l'élément est dans la liste
     if carb in ls3: ls[ls3.index(carb)] = 1
     if boite in ls3: ls[ls3.index(boite)] = 1
     if model in ls3: ls[ls3.index(model)] = 1
